@@ -449,6 +449,47 @@
             opacity: 1;
         }
 
+        .boxing-stats {
+            display: block;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .nascar-stats {
+            display: block;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .select-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .select-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .select-row .stat-label {
+            flex: 1;
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .select-row select {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            background: white;
+            cursor: pointer;
+            min-width: 120px;
+        }
+
         .stats-container {
             min-height: 300px;
             position: relative;
@@ -485,6 +526,14 @@
                     <div class="radio-item">
                         <input type="radio" id="radio-football" name="favorite-sport" value="football">
                         <label for="radio-football">🏈 Football</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="radio-boxing" name="favorite-sport" value="boxing">
+                        <label for="radio-boxing">🥊 Boxing</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="radio-nascar" name="favorite-sport" value="nascar">
+                        <label for="radio-nascar">🏎️ NASCAR</label>
                     </div>
                 </div>
             </div>
@@ -928,8 +977,151 @@
                 </div>
             </div>
         </div>
-    </div>
 
+        <!-- Boxing Message -->
+        <div class="message" id="boxingMessage">
+            <div class="message-header">
+                <h3>Boxing Fantasy Score</h3>
+                <button type="button" class="reset-btn" id="boxingResetBtn">🔄 Reset</button>
+            </div>
+
+            <!-- Boxing Stats -->
+            <div class="boxing-stats" id="boxingStats">
+                <div class="stat-row">
+                    <span class="stat-label">Punch Landed = 0.5 Fantasy Score</span>
+                    <span class="stat-value">0.5</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="0.5" data-name="Punch Landed" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Knockdown Dealt = 12 Fantasy Score</span>
+                    <span class="stat-value">12</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="12" data-name="Knockdown Dealt" placeholder="">
+                </div>
+                <div class="stat-row negative">
+                    <span class="stat-label">Knockdown Received = -12 Fantasy Score</span>
+                    <span class="stat-value">-12</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="-12" data-name="Knockdown Received" placeholder="">
+                </div>
+                <div class="select-row">
+                    <span class="stat-label">Win Type</span>
+                    <select id="boxingWinType">
+                        <option value="0">No Win / N/A</option>
+                        <option value="100">Win Rounds 1–2 (100 pts)</option>
+                        <option value="75">Win Rounds 3–6 (75 pts)</option>
+                        <option value="50">Win Rounds 7–10 (50 pts)</option>
+                        <option value="25">Win Rounds 11–12 (25 pts)</option>
+                        <option value="20">Decision Win (20 pts)</option>
+                    </select>
+                </div>
+
+                <button type="button" class="action-btn" id="boxingActionBtn">👁️ Show & Copy Result</button>
+
+                <div class="result-section" id="boxingResultSection">
+                    <h4>Boxing Fantasy Score Breakdown:</h4>
+                    <div id="boxingBreakdownContainer"></div>
+                    <div class="total-row">
+                        <span class="total-label">Total Fantasy Score:</span>
+                        <span class="total-value" id="boxingTotalScore">0.0</span>
+                    </div>
+                </div>
+
+                <div class="copy-feedback" id="boxingCopyFeedback">✓ Copied to clipboard!</div>
+            </div>
+        </div>
+
+        <!-- NASCAR Message -->
+        <div class="message" id="nascarMessage">
+            <div class="message-header">
+                <h3>NASCAR Fantasy Score</h3>
+                <button type="button" class="reset-btn" id="nascarResetBtn">🔄 Reset</button>
+            </div>
+
+            <!-- NASCAR Stats -->
+            <div class="nascar-stats" id="nascarStats">
+                <div class="stat-row">
+                    <span class="stat-label">Fastest Lap = 0.45 Fantasy Score</span>
+                    <span class="stat-value">0.45</span>
+                    <input type="number" class="stat-input nascar-input" data-multiplier="0.45" data-name="Fastest Lap" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Lap Led = 0.25 Fantasy Score</span>
+                    <span class="stat-value">0.25</span>
+                    <input type="number" class="stat-input nascar-input" data-multiplier="0.25" data-name="Lap Led" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Stage Wins = 1 Fantasy Score</span>
+                    <span class="stat-value">1</span>
+                    <input type="number" class="stat-input nascar-input" data-multiplier="1" data-name="Stage Wins" placeholder="">
+                </div>
+                <div class="select-row">
+                    <span class="stat-label">Race Finish Position</span>
+                    <select id="nascarRaceFinish">
+                        <option value="0">— Select Position —</option>
+                        <option value="40">1st (40 pts)</option>
+                        <option value="35">2nd (35 pts)</option>
+                        <option value="34">3rd (34 pts)</option>
+                        <option value="33">4th (33 pts)</option>
+                        <option value="32">5th (32 pts)</option>
+                        <option value="31">6th (31 pts)</option>
+                        <option value="30">7th (30 pts)</option>
+                        <option value="29">8th (29 pts)</option>
+                        <option value="28">9th (28 pts)</option>
+                        <option value="27">10th (27 pts)</option>
+                        <option value="26">11th (26 pts)</option>
+                        <option value="25">12th (25 pts)</option>
+                        <option value="24">13th (24 pts)</option>
+                        <option value="23">14th (23 pts)</option>
+                        <option value="22">15th (22 pts)</option>
+                        <option value="21">16th (21 pts)</option>
+                        <option value="20">17th (20 pts)</option>
+                        <option value="19">18th (19 pts)</option>
+                        <option value="18">19th (18 pts)</option>
+                        <option value="17">20th (17 pts)</option>
+                        <option value="16">21st (16 pts)</option>
+                        <option value="15">22nd (15 pts)</option>
+                        <option value="14">23rd (14 pts)</option>
+                        <option value="13">24th (13 pts)</option>
+                        <option value="12">25th (12 pts)</option>
+                        <option value="11">26th (11 pts)</option>
+                        <option value="10">27th (10 pts)</option>
+                        <option value="9">28th (9 pts)</option>
+                        <option value="8">29th (8 pts)</option>
+                        <option value="7">30th (7 pts)</option>
+                        <option value="6">31st (6 pts)</option>
+                        <option value="5">32nd (5 pts)</option>
+                        <option value="4">33rd (4 pts)</option>
+                        <option value="3">34th (3 pts)</option>
+                        <option value="2">35th (2 pts)</option>
+                        <option value="1">36th+ (1 pt)</option>
+                    </select>
+                </div>
+                <div class="select-row">
+                    <span class="stat-label">Stage Finish Position</span>
+                    <select id="nascarStageFinish">
+                        <option value="0">— Select Position —</option>
+                        <option value="2">1st (2 pts)</option>
+                        <option value="1.5">2nd (1.5 pts)</option>
+                        <option value="1">3rd (1 pt)</option>
+                        <option value="0.5">4th (0.5 pts)</option>
+                        <option value="0">5th+ (0 pts)</option>
+                    </select>
+                </div>
+
+                <button type="button" class="action-btn" id="nascarActionBtn">👁️ Show & Copy Result</button>
+
+                <div class="result-section" id="nascarResultSection">
+                    <h4>NASCAR Fantasy Score Breakdown:</h4>
+                    <div id="nascarBreakdownContainer"></div>
+                    <div class="total-row">
+                        <span class="total-label">Total Fantasy Score:</span>
+                        <span class="total-value" id="nascarTotalScore">0.0</span>
+                    </div>
+                </div>
+
+                <div class="copy-feedback" id="nascarCopyFeedback">✓ Copied to clipboard!</div>
+            </div>
+        </div>
+    </div>
     <script>
         const radioButtons = document.querySelectorAll('input[name="favorite-sport"]');
         const basketballMessage = document.getElementById('basketballMessage');
@@ -937,13 +1129,17 @@
         const tennisMessage = document.getElementById('tennisMessage');
         const mmaMessage = document.getElementById('mmaMessage');
         const footballMessage = document.getElementById('footballMessage');
-        const statInputs = document.querySelectorAll('.stat-input:not(.hitter-input):not(.pitcher-input):not(.mma-input):not(.tennis-input):not(.football-offensive-input):not(.football-kicker-input)');
+        const boxingMessage = document.getElementById('boxingMessage');
+        const nascarMessage = document.getElementById('nascarMessage');
+        const statInputs = document.querySelectorAll('.stat-input:not(.hitter-input):not(.pitcher-input):not(.mma-input):not(.tennis-input):not(.football-offensive-input):not(.football-kicker-input):not(.boxing-input):not(.nascar-input)');
         const hitterInputs = document.querySelectorAll('.hitter-input');
         const pitcherInputs = document.querySelectorAll('.pitcher-input');
         const mmaInputs = document.querySelectorAll('.mma-input');
         const tennisInputs = document.querySelectorAll('.tennis-input');
         const footballOffensiveInputs = document.querySelectorAll('.football-offensive-input');
         const footballKickerInputs = document.querySelectorAll('.football-kicker-input');
+        const boxingInputs = document.querySelectorAll('.boxing-input');
+        const nascarInputs = document.querySelectorAll('.nascar-input');
         const resultSection = document.getElementById('resultSection');
         const totalScoreDisplay = document.getElementById('totalScore');
         const breakdownContainer = document.getElementById('breakdownContainer');
@@ -994,8 +1190,23 @@
         const tennisCopyFeedback = document.getElementById('tennisCopyFeedback');
         const footballOffensiveCopyFeedback = document.getElementById('footballOffensiveCopyFeedback');
         const footballKickerCopyFeedback = document.getElementById('footballKickerCopyFeedback');
-
-        radioButtons.forEach(radio => {
+        const boxingStats = document.getElementById('boxingStats');
+        const nascarStats = document.getElementById('nascarStats');
+        const boxingResetBtn = document.getElementById('boxingResetBtn');
+        const nascarResetBtn = document.getElementById('nascarResetBtn');
+        const boxingActionBtn = document.getElementById('boxingActionBtn');
+        const nascarActionBtn = document.getElementById('nascarActionBtn');
+        const boxingResultSection = document.getElementById('boxingResultSection');
+        const nascarResultSection = document.getElementById('nascarResultSection');
+        const boxingBreakdownContainer = document.getElementById('boxingBreakdownContainer');
+        const nascarBreakdownContainer = document.getElementById('nascarBreakdownContainer');
+        const boxingTotalScore = document.getElementById('boxingTotalScore');
+        const nascarTotalScore = document.getElementById('nascarTotalScore');
+        const boxingCopyFeedback = document.getElementById('boxingCopyFeedback');
+        const nascarCopyFeedback = document.getElementById('nascarCopyFeedback');
+        const boxingWinType = document.getElementById('boxingWinType');
+        const nascarRaceFinish = document.getElementById('nascarRaceFinish');
+        const nascarStageFinish = document.getElementById('nascarStageFinish');
             radio.addEventListener('change', function() {
                 console.log('Sport Selected:', this.value);
                 
@@ -1021,6 +1232,15 @@
                 footballKickerInputs.forEach(input => {
                     input.value = '';
                 });
+                boxingInputs.forEach(input => {
+                    input.value = '';
+                });
+                nascarInputs.forEach(input => {
+                    input.value = '';
+                });
+                boxingWinType.value = '0';
+                nascarRaceFinish.value = '0';
+                nascarStageFinish.value = '0';
 
                 // Reset radio buttons
                 hitterRadio.checked = false;
@@ -1051,6 +1271,10 @@
                 tennisCopyFeedback.classList.remove('show');
                 footballOffensiveCopyFeedback.classList.remove('show');
                 footballKickerCopyFeedback.classList.remove('show');
+                boxingResultSection.classList.remove('show');
+                nascarResultSection.classList.remove('show');
+                boxingCopyFeedback.classList.remove('show');
+                nascarCopyFeedback.classList.remove('show');
                 
                 if (this.value === 'basketball') {
                     basketballMessage.classList.add('show');
@@ -1058,18 +1282,24 @@
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
                 } else if (this.value === 'baseball') {
                     baseballMessage.classList.add('show');
                     basketballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
                 } else if (this.value === 'tennis') {
                     tennisMessage.classList.add('show');
                     basketballMessage.classList.remove('show');
                     baseballMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
                     tennisStats.classList.add('show');
                 } else if (this.value === 'mma') {
                     mmaMessage.classList.add('show');
@@ -1077,6 +1307,8 @@
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
                     mmaStats.classList.add('show');
                 } else if (this.value === 'football') {
                     footballMessage.classList.add('show');
@@ -1084,12 +1316,32 @@
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
+                } else if (this.value === 'boxing') {
+                    boxingMessage.classList.add('show');
+                    basketballMessage.classList.remove('show');
+                    baseballMessage.classList.remove('show');
+                    tennisMessage.classList.remove('show');
+                    mmaMessage.classList.remove('show');
+                    footballMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
+                } else if (this.value === 'nascar') {
+                    nascarMessage.classList.add('show');
+                    basketballMessage.classList.remove('show');
+                    baseballMessage.classList.remove('show');
+                    tennisMessage.classList.remove('show');
+                    mmaMessage.classList.remove('show');
+                    footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                 } else {
                     basketballMessage.classList.remove('show');
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                    nascarMessage.classList.remove('show');
                 }
             });
         });
@@ -1234,6 +1486,33 @@
             console.log('Football selection reset');
         });
 
+        boxingResetBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            boxingInputs.forEach(input => {
+                input.value = '';
+            });
+            boxingWinType.value = '0';
+            boxingBreakdownContainer.innerHTML = '';
+            boxingTotalScore.textContent = '0.0';
+            boxingResultSection.classList.remove('show');
+            boxingCopyFeedback.classList.remove('show');
+            console.log('Boxing calculator reset');
+        });
+
+        nascarResetBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            nascarInputs.forEach(input => {
+                input.value = '';
+            });
+            nascarRaceFinish.value = '0';
+            nascarStageFinish.value = '0';
+            nascarBreakdownContainer.innerHTML = '';
+            nascarTotalScore.textContent = '0.0';
+            nascarResultSection.classList.remove('show');
+            nascarCopyFeedback.classList.remove('show');
+            console.log('NASCAR calculator reset');
+        });
+
         actionBtn.addEventListener('click', function(e) {
             e.preventDefault();
             calculateTotal();
@@ -1281,6 +1560,20 @@
             calculateFootballKickerTotal();
             footballKickerResultSection.classList.add('show');
             copyFootballKickerResult();
+        });
+
+        boxingActionBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            calculateBoxingTotal();
+            boxingResultSection.classList.add('show');
+            copyBoxingResult();
+        });
+
+        nascarActionBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            calculateNASCARTotal();
+            nascarResultSection.classList.add('show');
+            copyNASCARResult();
         });
 
         function calculateTotal() {
@@ -1650,6 +1943,175 @@
                 footballKickerCopyFeedback.classList.add('show');
                 setTimeout(() => {
                     footballKickerCopyFeedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        function calculateBoxingTotal() {
+            let total = 0;
+            let breakdownHTML = '';
+
+            boxingInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    total += calculation;
+                    const isNegative = calculation < 0;
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <div>
+                                <div class="breakdown-label">${name}</div>
+                                <div class="breakdown-calc">${value} × ${multiplier}</div>
+                            </div>
+                            <div class="breakdown-value ${isNegative ? 'negative' : ''}">${calculation.toFixed(1)}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            const winPoints = parseFloat(boxingWinType.value) || 0;
+            if (winPoints !== 0) {
+                total += winPoints;
+                const winLabel = boxingWinType.options[boxingWinType.selectedIndex].text;
+                breakdownHTML += `
+                    <div class="breakdown-item">
+                        <div>
+                            <div class="breakdown-label">${winLabel.replace(/ \(.*\)/, '')}</div>
+                            <div class="breakdown-calc">fixed pts</div>
+                        </div>
+                        <div class="breakdown-value">${winPoints.toFixed(1)}</div>
+                    </div>
+                `;
+            }
+
+            boxingBreakdownContainer.innerHTML = breakdownHTML;
+            boxingTotalScore.textContent = total.toFixed(1);
+        }
+
+        function copyBoxingResult() {
+            let breakdownText = 'Boxing Fantasy Score Breakdown:\n\n';
+
+            boxingInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    breakdownText += `${name}: ${value} × ${multiplier} = ${calculation.toFixed(1)}\n`;
+                }
+            });
+
+            const winPoints = parseFloat(boxingWinType.value) || 0;
+            if (winPoints !== 0) {
+                const winLabel = boxingWinType.options[boxingWinType.selectedIndex].text;
+                breakdownText += `${winLabel.replace(/ \(.*\)/, '')}: ${winPoints.toFixed(1)}\n`;
+            }
+
+            breakdownText += `\nTotal Fantasy Score: ${boxingTotalScore.textContent}`;
+
+            navigator.clipboard.writeText(breakdownText).then(() => {
+                boxingCopyFeedback.classList.add('show');
+                setTimeout(() => {
+                    boxingCopyFeedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        function calculateNASCARTotal() {
+            let total = 0;
+            let breakdownHTML = '';
+
+            nascarInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    total += calculation;
+                    const isNegative = calculation < 0;
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <div>
+                                <div class="breakdown-label">${name}</div>
+                                <div class="breakdown-calc">${value} × ${multiplier}</div>
+                            </div>
+                            <div class="breakdown-value ${isNegative ? 'negative' : ''}">${calculation.toFixed(1)}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            const racePoints = parseFloat(nascarRaceFinish.value) || 0;
+            if (racePoints !== 0) {
+                total += racePoints;
+                const raceLabel = nascarRaceFinish.options[nascarRaceFinish.selectedIndex].text;
+                breakdownHTML += `
+                    <div class="breakdown-item">
+                        <div>
+                            <div class="breakdown-label">Race Finish: ${raceLabel.replace(/ \(.*\)/, '')}</div>
+                            <div class="breakdown-calc">position pts</div>
+                        </div>
+                        <div class="breakdown-value">${racePoints.toFixed(1)}</div>
+                    </div>
+                `;
+            }
+
+            const stagePoints = parseFloat(nascarStageFinish.value) || 0;
+            if (stagePoints !== 0) {
+                total += stagePoints;
+                const stageLabel = nascarStageFinish.options[nascarStageFinish.selectedIndex].text;
+                breakdownHTML += `
+                    <div class="breakdown-item">
+                        <div>
+                            <div class="breakdown-label">Stage Finish: ${stageLabel.replace(/ \(.*\)/, '')}</div>
+                            <div class="breakdown-calc">position pts</div>
+                        </div>
+                        <div class="breakdown-value">${stagePoints.toFixed(1)}</div>
+                    </div>
+                `;
+            }
+
+            nascarBreakdownContainer.innerHTML = breakdownHTML;
+            nascarTotalScore.textContent = total.toFixed(1);
+        }
+
+        function copyNASCARResult() {
+            let breakdownText = 'NASCAR Fantasy Score Breakdown:\n\n';
+
+            nascarInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    breakdownText += `${name}: ${value} × ${multiplier} = ${calculation.toFixed(1)}\n`;
+                }
+            });
+
+            const racePoints = parseFloat(nascarRaceFinish.value) || 0;
+            if (racePoints !== 0) {
+                const raceLabel = nascarRaceFinish.options[nascarRaceFinish.selectedIndex].text;
+                breakdownText += `Race Finish: ${raceLabel.replace(/ \(.*\)/, '')} = ${racePoints.toFixed(1)}\n`;
+            }
+
+            const stagePoints = parseFloat(nascarStageFinish.value) || 0;
+            if (stagePoints !== 0) {
+                const stageLabel = nascarStageFinish.options[nascarStageFinish.selectedIndex].text;
+                breakdownText += `Stage Finish: ${stageLabel.replace(/ \(.*\)/, '')} = ${stagePoints.toFixed(1)}\n`;
+            }
+
+            breakdownText += `\nTotal Fantasy Score: ${nascarTotalScore.textContent}`;
+
+            navigator.clipboard.writeText(breakdownText).then(() => {
+                nascarCopyFeedback.classList.add('show');
+                setTimeout(() => {
+                    nascarCopyFeedback.classList.remove('show');
                 }, 2000);
             });
         }
