@@ -449,6 +449,17 @@
             opacity: 1;
         }
 
+        .boxing-stats {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .boxing-stats.show {
+            display: block;
+            opacity: 1;
+        }
+
         .stats-container {
             min-height: 300px;
             position: relative;
@@ -485,6 +496,10 @@
                     <div class="radio-item">
                         <input type="radio" id="radio-football" name="favorite-sport" value="football">
                         <label for="radio-football">🏈 Football</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="radio-boxing" name="favorite-sport" value="boxing">
+                        <label for="radio-boxing">🥊 Boxing</label>
                     </div>
                 </div>
             </div>
@@ -928,6 +943,71 @@
                 </div>
             </div>
         </div>
+
+        <!-- Boxing Message -->
+        <div class="message" id="boxingMessage">
+            <div class="message-header">
+                <h3>Boxing Fantasy Score</h3>
+                <button type="button" class="reset-btn" id="boxingResetBtn">🔄 Reset</button>
+            </div>
+
+            <!-- Boxing Stats -->
+            <div class="boxing-stats" id="boxingStats">
+                <div class="stat-row">
+                    <span class="stat-label">Punch Landed = 0.5 Fantasy Score</span>
+                    <span class="stat-value">0.5</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="0.5" data-name="Punch Landed" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Knockdown Dealt = 12 Fantasy Score</span>
+                    <span class="stat-value">12</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="12" data-name="Knockdown Dealt" placeholder="">
+                </div>
+                <div class="stat-row negative">
+                    <span class="stat-label">Knockdown Received = -12 Fantasy Score</span>
+                    <span class="stat-value">-12</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="-12" data-name="Knockdown Received" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Win Within Rounds 1-2 = 100 Fantasy Score</span>
+                    <span class="stat-value">100</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="100" data-name="Win Within Rounds 1-2" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Win Within Rounds 3-6 = 75 Fantasy Score</span>
+                    <span class="stat-value">75</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="75" data-name="Win Within Rounds 3-6" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Win Within Rounds 7-10 = 50 Fantasy Score</span>
+                    <span class="stat-value">50</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="50" data-name="Win Within Rounds 7-10" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Win Within Rounds 11-12 = 25 Fantasy Score</span>
+                    <span class="stat-value">25</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="25" data-name="Win Within Rounds 11-12" placeholder="">
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Decision Win = 20 Fantasy Score</span>
+                    <span class="stat-value">20</span>
+                    <input type="number" class="stat-input boxing-input" data-multiplier="20" data-name="Decision Win" placeholder="">
+                </div>
+
+                <button type="button" class="action-btn" id="boxingActionBtn">👁️ Show & Copy Result</button>
+
+                <div class="result-section" id="boxingResultSection">
+                    <h4>Boxing Fantasy Score Breakdown:</h4>
+                    <div id="boxingBreakdownContainer"></div>
+                    <div class="total-row">
+                        <span class="total-label">Total Fantasy Score:</span>
+                        <span class="total-value" id="boxingTotalScore">0.0</span>
+                    </div>
+                </div>
+
+                <div class="copy-feedback" id="boxingCopyFeedback">✓ Copied to clipboard!</div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -937,13 +1017,15 @@
         const tennisMessage = document.getElementById('tennisMessage');
         const mmaMessage = document.getElementById('mmaMessage');
         const footballMessage = document.getElementById('footballMessage');
-        const statInputs = document.querySelectorAll('.stat-input:not(.hitter-input):not(.pitcher-input):not(.mma-input):not(.tennis-input):not(.football-offensive-input):not(.football-kicker-input)');
+        const boxingMessage = document.getElementById('boxingMessage');
+        const statInputs = document.querySelectorAll('.stat-input:not(.hitter-input):not(.pitcher-input):not(.mma-input):not(.tennis-input):not(.football-offensive-input):not(.football-kicker-input):not(.boxing-input)');
         const hitterInputs = document.querySelectorAll('.hitter-input');
         const pitcherInputs = document.querySelectorAll('.pitcher-input');
         const mmaInputs = document.querySelectorAll('.mma-input');
         const tennisInputs = document.querySelectorAll('.tennis-input');
         const footballOffensiveInputs = document.querySelectorAll('.football-offensive-input');
         const footballKickerInputs = document.querySelectorAll('.football-kicker-input');
+        const boxingInputs = document.querySelectorAll('.boxing-input');
         const resultSection = document.getElementById('resultSection');
         const totalScoreDisplay = document.getElementById('totalScore');
         const breakdownContainer = document.getElementById('breakdownContainer');
@@ -953,6 +1035,7 @@
         const mmaResetBtn = document.getElementById('mmaResetBtn');
         const tennisResetBtn = document.getElementById('tennisResetBtn');
         const footballResetBtn = document.getElementById('footballResetBtn');
+        const boxingResetBtn = document.getElementById('boxingResetBtn');
         const actionBtn = document.getElementById('actionBtn');
         const hitterRadio = document.getElementById('radio-hitter');
         const pitcherRadio = document.getElementById('radio-pitcher');
@@ -964,36 +1047,42 @@
         const tennisStats = document.getElementById('tennisStats');
         const footballOffensiveStats = document.getElementById('footballOffensiveStats');
         const footballKickerStats = document.getElementById('footballKickerStats');
+        const boxingStats = document.getElementById('boxingStats');
         const hitterActionBtn = document.getElementById('hitterActionBtn');
         const pitcherActionBtn = document.getElementById('pitcherActionBtn');
         const mmaActionBtn = document.getElementById('mmaActionBtn');
         const tennisActionBtn = document.getElementById('tennisActionBtn');
         const footballOffensiveActionBtn = document.getElementById('footballOffensiveActionBtn');
         const footballKickerActionBtn = document.getElementById('footballKickerActionBtn');
+        const boxingActionBtn = document.getElementById('boxingActionBtn');
         const hitterResultSection = document.getElementById('hitterResultSection');
         const pitcherResultSection = document.getElementById('pitcherResultSection');
         const mmaResultSection = document.getElementById('mmaResultSection');
         const tennisResultSection = document.getElementById('tennisResultSection');
         const footballOffensiveResultSection = document.getElementById('footballOffensiveResultSection');
         const footballKickerResultSection = document.getElementById('footballKickerResultSection');
+        const boxingResultSection = document.getElementById('boxingResultSection');
         const hitterBreakdownContainer = document.getElementById('hitterBreakdownContainer');
         const pitcherBreakdownContainer = document.getElementById('pitcherBreakdownContainer');
         const mmaBreakdownContainer = document.getElementById('mmaBreakdownContainer');
         const tennisBreakdownContainer = document.getElementById('tennisBreakdownContainer');
         const footballOffensiveBreakdownContainer = document.getElementById('footballOffensiveBreakdownContainer');
         const footballKickerBreakdownContainer = document.getElementById('footballKickerBreakdownContainer');
+        const boxingBreakdownContainer = document.getElementById('boxingBreakdownContainer');
         const hitterTotalScore = document.getElementById('hitterTotalScore');
         const pitcherTotalScore = document.getElementById('pitcherTotalScore');
         const mmaTotalScore = document.getElementById('mmaTotalScore');
         const tennisTotalScore = document.getElementById('tennisTotalScore');
         const footballOffensiveTotalScore = document.getElementById('footballOffensiveTotalScore');
         const footballKickerTotalScore = document.getElementById('footballKickerTotalScore');
+        const boxingTotalScore = document.getElementById('boxingTotalScore');
         const hitterCopyFeedback = document.getElementById('hitterCopyFeedback');
         const pitcherCopyFeedback = document.getElementById('pitcherCopyFeedback');
         const mmaCopyFeedback = document.getElementById('mmaCopyFeedback');
         const tennisCopyFeedback = document.getElementById('tennisCopyFeedback');
         const footballOffensiveCopyFeedback = document.getElementById('footballOffensiveCopyFeedback');
         const footballKickerCopyFeedback = document.getElementById('footballKickerCopyFeedback');
+        const boxingCopyFeedback = document.getElementById('boxingCopyFeedback');
 
         radioButtons.forEach(radio => {
             radio.addEventListener('change', function() {
@@ -1021,6 +1110,9 @@
                 footballKickerInputs.forEach(input => {
                     input.value = '';
                 });
+                boxingInputs.forEach(input => {
+                    input.value = '';
+                });
 
                 // Reset radio buttons
                 hitterRadio.checked = false;
@@ -1039,18 +1131,21 @@
                 tennisStats.classList.remove('show');
                 footballOffensiveStats.classList.remove('show');
                 footballKickerStats.classList.remove('show');
+                boxingStats.classList.remove('show');
                 hitterResultSection.classList.remove('show');
                 pitcherResultSection.classList.remove('show');
                 mmaResultSection.classList.remove('show');
                 tennisResultSection.classList.remove('show');
                 footballOffensiveResultSection.classList.remove('show');
                 footballKickerResultSection.classList.remove('show');
+                boxingResultSection.classList.remove('show');
                 hitterCopyFeedback.classList.remove('show');
                 pitcherCopyFeedback.classList.remove('show');
                 mmaCopyFeedback.classList.remove('show');
                 tennisCopyFeedback.classList.remove('show');
                 footballOffensiveCopyFeedback.classList.remove('show');
                 footballKickerCopyFeedback.classList.remove('show');
+                boxingCopyFeedback.classList.remove('show');
                 
                 if (this.value === 'basketball') {
                     basketballMessage.classList.add('show');
@@ -1058,18 +1153,21 @@
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                 } else if (this.value === 'baseball') {
                     baseballMessage.classList.add('show');
                     basketballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                 } else if (this.value === 'tennis') {
                     tennisMessage.classList.add('show');
                     basketballMessage.classList.remove('show');
                     baseballMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                     tennisStats.classList.add('show');
                 } else if (this.value === 'mma') {
                     mmaMessage.classList.add('show');
@@ -1077,6 +1175,7 @@
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                     mmaStats.classList.add('show');
                 } else if (this.value === 'football') {
                     footballMessage.classList.add('show');
@@ -1084,12 +1183,22 @@
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
+                } else if (this.value === 'boxing') {
+                    boxingMessage.classList.add('show');
+                    basketballMessage.classList.remove('show');
+                    baseballMessage.classList.remove('show');
+                    tennisMessage.classList.remove('show');
+                    mmaMessage.classList.remove('show');
+                    footballMessage.classList.remove('show');
+                    boxingStats.classList.add('show');
                 } else {
                     basketballMessage.classList.remove('show');
                     baseballMessage.classList.remove('show');
                     tennisMessage.classList.remove('show');
                     mmaMessage.classList.remove('show');
                     footballMessage.classList.remove('show');
+                    boxingMessage.classList.remove('show');
                 }
             });
         });
@@ -1234,6 +1343,18 @@
             console.log('Football selection reset');
         });
 
+        boxingResetBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            boxingInputs.forEach(input => {
+                input.value = '';
+            });
+            boxingBreakdownContainer.innerHTML = '';
+            boxingTotalScore.textContent = '0.0';
+            boxingResultSection.classList.remove('show');
+            boxingCopyFeedback.classList.remove('show');
+            console.log('Boxing calculator reset');
+        });
+
         actionBtn.addEventListener('click', function(e) {
             e.preventDefault();
             calculateTotal();
@@ -1281,6 +1402,13 @@
             calculateFootballKickerTotal();
             footballKickerResultSection.classList.add('show');
             copyFootballKickerResult();
+        });
+
+        boxingActionBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            calculateBoxingTotal();
+            boxingResultSection.classList.add('show');
+            copyBoxingResult();
         });
 
         function calculateTotal() {
@@ -1650,6 +1778,59 @@
                 footballKickerCopyFeedback.classList.add('show');
                 setTimeout(() => {
                     footballKickerCopyFeedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        function calculateBoxingTotal() {
+            let total = 0;
+            let breakdownHTML = '';
+
+            boxingInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    total += calculation;
+                    const isNegative = calculation < 0;
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <div>
+                                <div class="breakdown-label">${name}</div>
+                                <div class="breakdown-calc">${value} × ${multiplier}</div>
+                            </div>
+                            <div class="breakdown-value ${isNegative ? 'negative' : ''}">${calculation.toFixed(1)}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            boxingBreakdownContainer.innerHTML = breakdownHTML;
+            boxingTotalScore.textContent = total.toFixed(1);
+        }
+
+        function copyBoxingResult() {
+            let breakdownText = 'Boxing Fantasy Score Breakdown:\n\n';
+            
+            boxingInputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                const multiplier = parseFloat(input.dataset.multiplier);
+                const name = input.dataset.name;
+                const calculation = value * multiplier;
+
+                if (value !== 0) {
+                    breakdownText += `${name}: ${value} × ${multiplier} = ${calculation.toFixed(1)}\n`;
+                }
+            });
+
+            breakdownText += `\nTotal Fantasy Score: ${boxingTotalScore.textContent}`;
+
+            navigator.clipboard.writeText(breakdownText).then(() => {
+                boxingCopyFeedback.classList.add('show');
+                setTimeout(() => {
+                    boxingCopyFeedback.classList.remove('show');
                 }, 2000);
             });
         }
